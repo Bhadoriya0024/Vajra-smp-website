@@ -1,475 +1,363 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b100e">
-  <meta name="description" content="VAJRA SMP — The Elemental Network. Survival, Lifesteal and PvP. Explore the VAJRA network.">
-  <title>VAJRA SMP | The Elemental Network</title>
-  <script>(function(){var d=document.documentElement;d.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('ready');d.classList.add('ready')})()</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root{--bg:#0b100e;--panel:#111a16;--panel2:#15221b;--cream:#f3f1e8;--muted:#a7b4aa;--green:#8ee6a7;--green2:#42bd78;--line:rgba(190,230,200,.13);--max:1160px;--ease:cubic-bezier(.22,1,.36,1);--ease-out:cubic-bezier(.16,1,.3,1)}
-    *{box-sizing:border-box}
-    html{scroll-padding-top:88px}
-    html:not(.js){scroll-behavior:smooth}
-    html.js:not(.ready){overflow:hidden}
-    body{margin:0;background:var(--bg);color:var(--cream);font-family:"DM Sans",sans-serif;line-height:1.6;overflow-x:hidden}
-    a{color:inherit;text-decoration:none}button{font:inherit}
-    .wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
-    main .wrap,.cards,.store-grid,.rule-list{perspective:1300px}
-    .eyebrow{color:var(--green);font-size:.73rem;font-weight:800;letter-spacing:.19em;text-transform:uppercase}
-    .section{padding:108px 0}
-    .section-head{max-width:680px;margin-bottom:42px}
-    .section-head h2{font:700 clamp(2rem,4.4vw,3.45rem)/1.08 "Space Grotesk",sans-serif;letter-spacing:-.055em;margin:12px 0 14px}
-    .section-head p{color:var(--muted);max-width:570px;margin:0}
-    .highlight{background:linear-gradient(90deg,var(--green),#d6f7a7);background-size:0% 100%;background-repeat:no-repeat;color:var(--cream);border-radius:4px;padding:0 4px;transition:background-size .85s var(--ease),color .65s ease}
-    .highlight.lit{background-size:100% 100%;color:#0b100e}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="IcRzXAsG3QjwDqXDyX_8ERFfeKUdCCNGjy7rylBLchg">
+<meta name="google-site-verification" content="DawQEBBcU5eHMi6YFnlGIYB2sjlM2h6r9orqC34-Ai8">
+<title>VAJRA SMP | Minecraft Network</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:#070b19;color:#fff;font-family:'Rajdhani',sans-serif;overflow-x:hidden}
+#world{position:fixed;inset:0;z-index:-3;background:#101b38}
+#world canvas{width:100%;height:100%;display:block}
+.world-shade{position:fixed;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(180deg,rgba(5,9,27,.22),rgba(5,8,24,.30) 45%,#070b19 100%)}
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:14px 6%;background:rgba(5,8,24,.78);backdrop-filter:blur(16px);border-bottom:1px solid #35446b}
+.nav-logo{display:flex;align-items:center;gap:10px;color:white;text-decoration:none;font:11px 'Press Start 2P'}
+.nav-logo img{width:42px;height:42px;object-fit:contain}
+.nav-links{display:flex;align-items:center;gap:25px}
+.nav-links a{color:#dce8ff;text-decoration:none;font-size:17px;font-weight:800;transition:.25s}
+.nav-links a:hover{color:#56d4ff;text-shadow:0 0 15px #39bfff}
+.nav-login{padding:8px 17px;border:1px solid #51caff;border-radius:7px}
+.hero{min-height:680px;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:80px 20px 120px;position:relative}
+.hero-logo{width:210px;max-width:55vw;filter:drop-shadow(0 0 24px #398dff);animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-13px) scale(1.03)}}
+.hero h1{font:clamp(22px,4vw,43px)/1.7 'Press Start 2P';margin-top:20px;background:linear-gradient(90deg,#fff,#65d7ff,#b88cff);background-clip:text;color:transparent;text-shadow:0 0 25px #4a74ff55}
+.hero p{font-size:22px;letter-spacing:2px;color:#d0dcff;margin-top:15px}
+.actions{display:flex;gap:15px;flex-wrap:wrap;justify-content:center;margin-top:32px}
+.btn{padding:14px 27px;border-radius:7px;text-decoration:none;color:white;font-size:17px;font-weight:800;letter-spacing:1px;transition:.3s;border:1px solid #64cfff;background:linear-gradient(100deg,#247cff,#874cff);box-shadow:0 0 25px #4a7bff55}
+.btn.secondary{background:#ffffff12}
+.btn:hover{transform:translateY(-5px);box-shadow:0 0 30px #47bfff99}
+.note{margin-top:20px;color:#aab9df}
+.section{position:relative;padding:75px 6%;z-index:1}
+.section-title{text-align:center;font:clamp(16px,2.5vw,24px)/1.8 'Press Start 2P';margin-bottom:14px}
+.section-subtitle{text-align:center;color:#afc1e9;font-size:19px;margin-bottom:42px}
+.login-section{max-width:640px;margin:auto}
+.login-card{padding:32px;border:1px solid #526cb0;border-radius:17px;background:linear-gradient(145deg,#171d3aee,#090e23f2);box-shadow:0 15px 60px #0008,0 0 35px #537bff22;text-align:center}
+.steve{width:85px;height:85px;image-rendering:pixelated;margin-bottom:15px}
+.login-card h2{font:16px/1.8 'Press Start 2P';margin-bottom:25px}
+.editions{display:flex;gap:12px;margin-bottom:18px}
+.edition{flex:1;padding:13px;border:1px solid #6076b6;border-radius:7px;background:#26325a;color:white;font:800 18px 'Rajdhani';cursor:pointer}
+.edition.active,.edition:hover{background:linear-gradient(100deg,#267dff,#844cff);border-color:transparent}
+.login-card input{width:100%;padding:14px;border:1px solid #52679e;border-radius:7px;background:#080e23;color:white;font:18px 'Rajdhani';outline:none;margin-bottom:14px}
+.login-card input:focus{border-color:#4ed5ff;box-shadow:0 0 15px #36bfff44}
+.submit{width:100%;padding:14px;border:0;border-radius:7px;background:linear-gradient(100deg,#267dff,#844cff);color:white;font:800 19px 'Rajdhani';cursor:pointer}
+.message{min-height:25px;margin-top:14px;color:#76d9ff;font-size:17px}
+.warning{color:#8d9bc2;font-size:13px;margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;max-width:1250px;margin:auto}
+.card{position:relative;text-align:center;text-decoration:none;color:white;padding:28px 17px;min-height:260px;border-radius:15px;border:1px solid #7184c044;background:linear-gradient(145deg,#1a2144ee,#0a1029f2);overflow:hidden;transition:.35s;transform-style:preserve-3d}
+.card:hover{transform:translateY(-12px) rotateX(4deg);border-color:#54d1ff;box-shadow:0 15px 40px #337aff33}
+.card:before{content:"";position:absolute;top:-120%;left:-30%;width:160%;height:100%;background:linear-gradient(transparent,#83dfff20,transparent);transform:rotate(25deg);transition:.7s}
+.card:hover:before{top:120%}
+.card img{width:85px;height:85px;object-fit:contain;margin-bottom:18px;filter:drop-shadow(0 0 12px #55aaff44);transition:.3s}
+.card:hover img{transform:scale(1.12) rotate(5deg)}
+.card h3{font:11px/1.8 'Press Start 2P';margin-bottom:12px}
+.card p{font-size:16px;color:#b4c2e2}
+.card span{display:inline-block;margin-top:18px;color:#5bd4ff;font-weight:800}
+footer{position:relative;text-align:center;padding:35px 15px;background:#050817e8;border-top:1px solid #52669b55;color:#9eaccd;font-size:16px}
+footer strong{color:white}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nav-links{gap:13px}.nav-links a{font-size:14px}}
+@media(max-width:600px){nav{flex-wrap:wrap;gap:12px;padding:12px 4%}.nav-logo{font-size:9px}.nav-logo img{width:32px;height:32px}.nav-links{width:100%;justify-content:center;flex-wrap:wrap;gap:12px}.nav-links a{font-size:13px}.hero{min-height:570px}.hero-logo{width:160px}.hero p{font-size:16px}.section{padding:55px 5%}.grid{gap:12px}.card{padding:20px 9px;min-height:220px}.card img{width:65px;height:65px}.card h3{font-size:9px}.login-card{padding:23px 16px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
 
-    /* ───────── Loading transition (Minecraft-style) ───────── */
-    .loader{position:fixed;inset:0;z-index:100;display:none;place-items:center;background:radial-gradient(ellipse at 50% 40%,#12261b,#070c09 70%);clip-path:circle(150% at 50% 50%)}
-    .js .loader{display:grid}
-    .js.ready .loader:not(.done){display:none}
-    .loader-box{text-align:center;transition:transform .9s cubic-bezier(.7,0,.2,1),opacity .6s ease}
-    .loader-mark{width:74px;height:74px;margin:0 auto 18px;border:1px solid rgba(142,230,167,.6);border-radius:20px;display:grid;place-items:center;font-size:2.2rem;color:var(--green);box-shadow:0 0 40px #42bd7840;animation:markPulse 1.6s ease-in-out infinite}
-    @keyframes markPulse{50%{box-shadow:0 0 64px #8ee6a766;transform:scale(1.05)}}
-    .loader-title{font:700 1.5rem "Space Grotesk",sans-serif;letter-spacing:.28em;padding-left:.28em}
-    .loader-sub{color:var(--muted);font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;margin:6px 0 22px}
-    .loader-bar{width:min(270px,64vw);height:14px;margin:0 auto;border:2px solid #2c4636;background:#0a120e;padding:2px;display:flex;gap:2px}
-    .loader-bar i{flex:1;background:var(--green);opacity:.1;animation:seg .01s steps(1) forwards;animation-delay:calc(var(--n)*.075s)}
-    @keyframes seg{to{opacity:1;box-shadow:0 0 8px #8ee6a7aa}}
-    .loader.done{clip-path:circle(0% at 50% 50%);transition:clip-path .95s cubic-bezier(.7,0,.2,1) .1s}
-    .loader.done .loader-box{transform:scale(1.3);opacity:0}
+<div id="world"></div>
+<div class="world-shade"></div>
 
-    /* ───────── Portal travel overlay ───────── */
-    .portal{position:fixed;inset:0;z-index:70;pointer-events:none;visibility:hidden;opacity:0;overflow:hidden;background:radial-gradient(circle at 50% 50%,transparent 36%,rgba(4,14,9,.5) 68%,rgba(3,10,7,.86) 100%);transition:opacity .45s ease,visibility 0s linear .45s}
-    .portal:before{content:"";position:absolute;inset:-30%;background:conic-gradient(from 0deg,transparent,rgba(142,230,167,.2),transparent 28%,rgba(66,189,120,.16),transparent 62%,rgba(214,247,167,.12),transparent);-webkit-mask-image:radial-gradient(circle,transparent 28%,#000 58%,transparent 78%);mask-image:radial-gradient(circle,transparent 28%,#000 58%,transparent 78%);animation:spin 3.6s linear infinite;animation-play-state:paused}
-    .travel .portal{visibility:visible;opacity:1;transition-delay:0s}
-    .travel .portal:before{animation-play-state:running}
-    @keyframes spin{to{transform:rotate(360deg)}}
+<nav>
+<a href="/Vajra-smp-website/" class="nav-logo">
+<img src="assets/vajra-logo.png" alt="VAJRA SMP"> VAJRA SMP
+</a>
+<div class="nav-links">
+<a href="/Vajra-smp-website/">HOME</a>
+<a href="/Vajra-smp-website/staff/">STAFF</a>
+<a href="/Vajra-smp-website/rules/">RULES</a>
+<a href="/Vajra-smp-website/coinstore/">COIN STORE</a>
+<a href="#login" class="nav-login">LOGIN</a>
+</div>
+</nav>
 
-    /* ───────── Page-wide ambient background ───────── */
-    .bg-fx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-    .bg-fx .blob{position:absolute;width:62vmax;height:62vmax;border-radius:50%;background:radial-gradient(circle,rgba(66,189,120,.1),transparent 65%);will-change:transform}
-    .bg-fx .b1{left:-22%;top:6%}.bg-fx .b2{right:-26%;top:52%;background:radial-gradient(circle,rgba(142,230,167,.07),transparent 65%)}.bg-fx .b3{left:18%;bottom:-34%}
-    .bg-px i{position:absolute;left:0;top:0;background:var(--green);box-shadow:0 0 12px rgba(142,230,167,.55);opacity:0}
+<header class="hero">
+<img src="assets/vajra-logo.png" class="hero-logo" alt="VAJRA SMP Logo">
+<h1>WELCOME TO<br>VAJRA SMP</h1>
+<p>YOUR WORLD. YOUR RULES. YOUR LEGACY.</p>
+<div class="actions">
+<a href="#login" class="btn">PLAY NOW</a>
+<a href="#modes" class="btn secondary">EXPLORE MODES</a>
+</div>
+<div class="note">DISCORD COMMUNITY — COMING SOON</div>
+</header>
 
-    /* ───────── Burst canvas + toast ───────── */
-    .burst{position:fixed;inset:0;width:100%;height:100%;z-index:80;pointer-events:none}
-    .toast{position:fixed;left:50%;bottom:28px;z-index:90;transform:translate(-50%,24px);opacity:0;pointer-events:none;background:#0f1a14ee;border:1px solid #8ee6a766;color:var(--cream);padding:11px 18px;border-radius:11px;font-size:.84rem;font-weight:600;box-shadow:0 14px 40px #0008,0 0 24px #42bd7822;backdrop-filter:blur(10px);transition:opacity .35s ease,transform .5s var(--ease);max-width:calc(100% - 32px);text-align:center}
-    .toast.show{opacity:1;transform:translate(-50%,0)}
+<section class="section" id="login">
+<h2 class="section-title">JOIN THE ADVENTURE</h2>
+<p class="section-subtitle">Choose your Minecraft edition</p>
+<div class="login-section">
+<div class="login-card">
+<img src="https://mc-heads.net/avatar/Steve/100" class="steve" alt="Steve">
+<h2>PLAYER LOGIN</h2>
+<div class="editions">
+<button class="edition active" id="java" onclick="chooseEdition('JAVA')">JAVA</button>
+<button class="edition" id="bedrock" onclick="chooseEdition('BEDROCK')">BEDROCK</button>
+</div>
+<input id="username" placeholder="Enter your Minecraft username" maxlength="16">
+<button class="submit" onclick="playerLogin()">ENTER VAJRA SMP</button>
+<div class="message" id="message"></div>
+<div class="warning">Demo username interface only. This is not official Microsoft authentication.</div>
+</div>
+</div>
+</section>
 
-    /* ───────── Navigation ───────── */
-    .nav{position:fixed;z-index:20;inset:0 0 auto;background:rgba(11,16,14,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);transition:background .3s ease,box-shadow .3s ease}
-    .nav.scrolled{background:rgba(9,14,12,.94);box-shadow:0 10px 30px rgba(0,0,0,.35)}
-    .nav-inner{height:76px;display:flex;align-items:center;justify-content:space-between}
-    .brand{display:flex;align-items:center;gap:11px;font:700 1.15rem "Space Grotesk",sans-serif;letter-spacing:.06em}
-    .brand-mark{width:35px;height:35px;border:1px solid rgba(142,230,167,.55);border-radius:11px;display:grid;place-items:center;color:var(--green);font-size:1.1rem;box-shadow:0 0 22px #42bd7820;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease,border-color .3s ease}
-    .brand:hover .brand-mark{transform:rotate(18deg) scale(1.08);border-color:var(--green);box-shadow:0 0 26px #8ee6a745}
-    .nav-links{display:flex;align-items:center;gap:27px;color:#c4cec6;font-size:.88rem}
-    .nav-links a:not(.btn){position:relative;transition:color .2s ease}
-    .nav-links a:not(.btn):after{content:"";position:absolute;left:0;bottom:-4px;width:100%;height:1.5px;background:var(--green);transform:scaleX(0);transform-origin:right;transition:transform .28s var(--ease)}
-    .nav-links a:not(.btn):hover,.nav-links a:not(.btn).active{color:var(--green)}
-    .nav-links a:not(.btn):hover:after,.nav-links a:not(.btn).active:after{transform:scaleX(1);transform-origin:left}
-    .menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--cream);border-radius:10px;padding:0;width:44px;height:40px;cursor:pointer;transition:border-color .2s ease,background .2s ease;place-items:center}
-    .menu-btn:hover{border-color:var(--green)}
-    .menu-btn .bars{position:relative;width:18px;height:12px;display:block}
-    .menu-btn .bars i{position:absolute;left:0;width:100%;height:2px;border-radius:2px;background:currentColor;transition:transform .45s var(--ease),opacity .25s ease,top .45s var(--ease)}
-    .menu-btn .bars i:nth-child(1){top:0}.menu-btn .bars i:nth-child(2){top:5px}.menu-btn .bars i:nth-child(3){top:10px}
-    .menu-btn.open{border-color:var(--green);background:#8ee6a710;color:var(--green)}
-    .menu-btn.open .bars i:nth-child(1){top:5px;transform:rotate(45deg)}
-    .menu-btn.open .bars i:nth-child(2){opacity:0;transform:scaleX(0)}
-    .menu-btn.open .bars i:nth-child(3){top:5px;transform:rotate(-45deg)}
+<section class="section" id="modes">
+<h2 class="section-title">CHOOSE YOUR WORLD</h2>
+<p class="section-subtitle">Explore different adventures inside VAJRA SMP</p>
+<div class="grid">
+<a href="/Vajra-smp-website/survival/" class="card">
+<img src="assets/survival-pickaxe.png" alt="Survival">
+<h3>SURVIVAL</h3><p>Build, explore and survive.</p><span>EXPLORE →</span>
+</a>
+<a href="/Vajra-smp-website/lifesteal/" class="card">
+<img src="assets/lifesteal-heart.png" alt="Lifesteal">
+<h3>LIFESTEAL</h3><p>Fight for hearts and power.</p><span>EXPLORE →</span>
+</a>
+<a href="/Vajra-smp-website/pvp/" class="card">
+<img src="assets/pvp-sword.png" alt="PvP">
+<h3>PVP ARENA</h3><p>Test your skills in battle.</p><span>EXPLORE →</span>
+</a>
+<a href="/Vajra-smp-website/coinstore/" class="card">
+<img src="assets/coin-icon.png" alt="Coin Store">
+<h3>COIN STORE</h3><p>Discover coins and rewards.</p><span>EXPLORE →</span>
+</a>
+</div>
+</section>
 
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid transparent;border-radius:9px;padding:13px 19px;font-weight:800;font-size:.84rem;letter-spacing:.035em;transition:transform .22s var(--ease),translate .35s var(--ease),background .22s ease,border-color .22s ease,box-shadow .22s ease,color .22s ease;cursor:pointer}
-    .btn:hover{transform:translateY(-3px)}
-    .btn:active{transform:translateY(0) scale(.98)}
-    .btn-primary{background:var(--green);color:#0a130d;box-shadow:0 8px 28px #42bd7825;position:relative;overflow:hidden}
-    .btn-primary:hover{background:#b1f2bd;box-shadow:0 12px 34px #42bd7840}
-    .btn-primary:after{content:"";position:absolute;top:-80%;left:-45%;width:35%;height:260%;background:linear-gradient(90deg,transparent,#ffffff80,transparent);transform:rotate(25deg);transition:left .55s ease}
-    .btn-primary:hover:after{left:130%}
-    .btn-primary.glow{animation:glowBreath 3.6s ease-in-out infinite}
-    @keyframes glowBreath{0%,100%{box-shadow:0 8px 28px #42bd7825}50%{box-shadow:0 8px 40px #8ee6a755,0 0 0 4px #8ee6a710}}
-    .btn-outline{border-color:var(--line);color:var(--cream);background:#ffffff05}
-    .btn-outline:hover{border-color:var(--green);color:var(--green);background:#8ee6a70d}
+<footer>
+<strong>VAJRA SMP</strong>
+<p>Built for players. Powered by adventure.</p>
+<p style="margin-top:10px">© 2026 VAJRA SMP. All Rights Reserved.</p>
+</footer>
 
-    /* ───────── Scroll progress ───────── */
-    .scroll-progress{position:fixed;z-index:30;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--green2),#d7f6a8);box-shadow:0 0 14px #8ee6a7aa}
+<script>
+let edition="JAVA";
+function chooseEdition(value){
+edition=value;
+document.getElementById("java").classList.toggle("active",value==="JAVA");
+document.getElementById("bedrock").classList.toggle("active",value==="BEDROCK");
+document.getElementById("message").textContent=value+" EDITION SELECTED";
+}
+function playerLogin(){
+const name=document.getElementById("username").value.trim();
+const msg=document.getElementById("message");
+if(!/^[A-Za-z0-9_]{3,16}$/.test(name)){
+msg.textContent="PLEASE ENTER A VALID USERNAME!";
+return;
+}
+msg.textContent="WELCOME "+name.toUpperCase()+" | "+edition+" SELECTED!";
+}
+</script>
 
-    /* ───────── Hero: cinematic Minecraft world ───────── */
-    .hero{min-height:760px;padding:166px 0 95px;display:flex;align-items:center;position:relative;isolation:isolate;overflow:hidden}
-    .hero:before{content:"";position:absolute;z-index:-3;width:720px;height:720px;right:-100px;top:15px;border-radius:50%;background:radial-gradient(circle,#3bbd7028 0%,#1d704322 34%,transparent 70%);filter:blur(12px);animation:ambient 10s ease-in-out infinite alternate}
-    .hero:after{content:"";position:absolute;z-index:-2;inset:0;background-image:linear-gradient(rgba(180,220,190,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(180,220,190,.03) 1px,transparent 1px);background-size:58px 58px;-webkit-mask-image:linear-gradient(to bottom,black,transparent 90%);mask-image:linear-gradient(to bottom,black,transparent 90%);pointer-events:none}
-    @keyframes ambient{to{transform:translate(-45px,35px) scale(1.08)}}
-    .hero-scene{position:absolute;inset:0;z-index:-1;overflow:hidden;perspective:900px;perspective-origin:50% 42%;pointer-events:none}
-    .hero-scene>*{position:absolute}
-    .sky{inset:0;background:radial-gradient(ellipse at 72% 28%,#1f5a4248,transparent 58%),linear-gradient(#070d0a,#0c1913 58%,#0b100e)}
-    .sky:before{content:"";position:absolute;inset:0;background:
-      radial-gradient(1.5px 1.5px at 8% 14%,#d8ffe6,transparent),radial-gradient(1px 1px at 17% 32%,#bfe,transparent),radial-gradient(1.5px 1.5px at 27% 10%,#e8fff0,transparent),
-      radial-gradient(1px 1px at 38% 24%,#cfe,transparent),radial-gradient(1.5px 1.5px at 49% 8%,#d8ffe6,transparent),radial-gradient(1px 1px at 58% 30%,#bfe,transparent),
-      radial-gradient(1.5px 1.5px at 66% 16%,#e8fff0,transparent),radial-gradient(1px 1px at 78% 36%,#cfe,transparent),radial-gradient(1.5px 1.5px at 86% 12%,#d8ffe6,transparent),
-      radial-gradient(1px 1px at 93% 28%,#bfe,transparent),radial-gradient(1px 1px at 13% 48%,#cfe,transparent),radial-gradient(1px 1px at 91% 50%,#cfe,transparent);animation:twinkle 6s ease-in-out infinite alternate}
-    @keyframes twinkle{from{opacity:.45}to{opacity:.95}}
-    .moon{width:46px;height:46px;left:71%;top:9%;background:linear-gradient(135deg,#f1fbf1,#c9e6cf);box-shadow:0 0 40px 10px rgba(190,240,205,.22),inset -6px -6px 0 rgba(120,170,135,.35);animation:moonDrift 18s ease-in-out infinite alternate}
-    @keyframes moonDrift{to{translate:-14px 8px}}
-    .hero-light{left:0;top:0;width:900px;height:900px;margin:-450px 0 0 -450px;background:radial-gradient(circle,rgba(142,230,167,.15),transparent 62%);will-change:transform}
-    .beacon{left:79%;top:0;bottom:22%;width:24px;margin-left:-12px}
-    .beacon i{position:absolute;inset:0;background:linear-gradient(to top,rgba(160,255,190,.7),rgba(142,230,167,.22) 55%,transparent);animation:beam 4.2s ease-in-out infinite}
-    .beacon:before{content:"";position:absolute;left:-34px;right:-34px;top:8%;bottom:0;background:linear-gradient(to top,rgba(66,189,120,.28),transparent 80%);filter:blur(16px);animation:beam 4.2s ease-in-out infinite reverse}
-    @keyframes beam{0%,100%{opacity:.6}50%{opacity:1}}
-    .blocks{inset:0;transform-style:preserve-3d}
-    .fog{left:-50%;width:200%;height:42%;pointer-events:none;background:radial-gradient(ellipse 14% 50% at 20% 60%,rgba(120,200,150,.11),transparent),radial-gradient(ellipse 12% 45% at 55% 50%,rgba(120,200,150,.085),transparent),radial-gradient(ellipse 14% 50% at 88% 56%,rgba(120,200,150,.1),transparent)}
-    .fog-1{bottom:20%;animation:fogDrift 46s ease-in-out infinite alternate}
-    .fog-2{bottom:2%;animation:fogDrift 38s ease-in-out infinite alternate-reverse}
-    @keyframes fogDrift{to{transform:translateX(-24%)}}
-    .rays{inset:0}
-    .rays:before,.rays:after{content:"";position:absolute;top:-12%;height:130%;width:16%;background:linear-gradient(105deg,transparent,rgba(190,255,210,.075),transparent);transform:skewX(-18deg);animation:rayPulse 8s ease-in-out infinite alternate}
-    .rays:before{left:58%}.rays:after{left:76%;width:10%;animation-delay:-4s}
-    @keyframes rayPulse{from{opacity:.35}to{opacity:1}}
-    .embers{inset:0;width:100%;height:100%}
-    .scene-vignette{inset:0;background:radial-gradient(ellipse 58% 68% at 50% 46%,rgba(11,16,14,.5),transparent 78%),linear-gradient(to bottom,rgba(11,16,14,.6),transparent 22%,transparent 80%,var(--bg))}
-    .hero.off .hero-scene *,.hero.off .hero-orb{animation-play-state:paused!important}
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+  }
+}
+</script>
 
-    /* 3D Minecraft cubes (shared by hero, cards) */
-    .cube,.mc{position:relative;width:var(--s);height:var(--s);transform-style:preserve-3d}
-    .f{position:absolute;inset:0;display:block;background-size:100% 100%;image-rendering:pixelated;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-    .f:after{content:"";position:absolute;inset:0;background:rgba(0,0,0,calc(var(--sh,0) + var(--dim,0)))}
-    .f:before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(circle at var(--hlx,30%) var(--hly,20%),rgba(255,255,255,.2),transparent 62%)}
-    .f.front{transform:translateZ(calc(var(--s)/2));--sh:.1}
-    .f.back{transform:rotateY(180deg) translateZ(calc(var(--s)/2));--sh:.46}
-    .f.right{transform:rotateY(90deg) translateZ(calc(var(--s)/2));--sh:.3}
-    .f.left{transform:rotateY(-90deg) translateZ(calc(var(--s)/2));--sh:.18}
-    .f.top{transform:rotateX(90deg) translateZ(calc(var(--s)/2));--sh:0}
-    .f.bottom{transform:rotateX(-90deg) translateZ(calc(var(--s)/2));--sh:.56}
+<script type="module">
+import * as THREE from "three";
 
-    .hero-orb{position:absolute;z-index:-1;pointer-events:none;border:1px solid #8ee6a724;border-radius:28%;filter:drop-shadow(0 0 18px #8ee6a718);animation:floatOrb 8s ease-in-out infinite}
-    .hero-orb.one{width:82px;height:82px;right:17%;top:27%;transform:rotate(18deg)}
-    .hero-orb.two{width:35px;height:35px;right:35%;top:62%;border-radius:50%;animation-delay:-2.5s}
-    .hero-orb.three{width:54px;height:54px;right:8%;top:68%;border-radius:14px;animation-delay:-4s}
-    @keyframes floatOrb{0%,100%{translate:var(--sx,0px) var(--sy,0px);rotate:0deg}50%{translate:var(--sx,0px) calc(var(--sy,0px) - 24px);rotate:12deg}}
+const host=document.getElementById("world");
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x91b8d4);
+scene.fog=new THREE.FogExp2(0x91b8d4,0.012);
 
-    .hero-content{max-width:900px;position:relative;text-align:center;margin-inline:auto}
-    .hero-server-logo{display:block;width:min(440px,78vw);height:auto;max-height:290px;object-fit:contain;margin:24px auto 28px;filter:drop-shadow(0 12px 32px rgba(142,230,167,.22));animation:serverLogoFloat 5.5s ease-in-out infinite}
-    @keyframes serverLogoFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-9px) scale(1.025)}}
-    .hero-copy{margin-left:auto;margin-right:auto}
-    .hero-actions,.hero-tags{justify-content:center}
-    .explore-link{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:9px 16px;border:1px solid rgba(var(--ac-rgb),.45);border-radius:99px;color:var(--ac);font-size:.72rem;font-weight:800;letter-spacing:.1em;transition:background .25s ease,transform .25s ease,border-color .25s ease}
-    .explore-link:hover{transform:translateY(-3px);background:rgba(var(--ac-rgb),.12);border-color:var(--ac)}
-    .mode-card{--ac:var(--green);--ac-rgb:142,230,167}
-    .mode-card[data-accent=rose]{--ac:#ff8fa3;--ac-rgb:255,143,163}
-    .mode-card[data-accent=amber]{--ac:#ffd166;--ac-rgb:255,209,102}
-    .title-flare{position:absolute;left:-12%;top:6%;width:84%;height:62%;background:radial-gradient(ellipse,rgba(142,230,167,.2),transparent 66%);pointer-events:none;z-index:-1;animation:flare 2.8s var(--ease) .25s both}
-    @keyframes flare{0%{opacity:0;transform:scale(.55)}35%{opacity:1}100%{opacity:.4;transform:scale(1)}}
-    .hero h1{font:700 clamp(3.7rem,9vw,7.3rem)/.93 "Space Grotesk",sans-serif;letter-spacing:-.085em;margin:22px 0 24px;perspective:900px}
-    .h-line{display:block;overflow:hidden;padding:0 .14em .06em 0;margin-right:-.14em}
-    .h-in{display:inline-block;transform-origin:50% 100%;animation:titleIn 1.3s var(--ease-out) backwards}
-    .h-line:nth-child(1) .h-in{animation-delay:.12s}
-    .h-in.grad{background:linear-gradient(100deg,#8ee6a7 10%,#e0ffbf 35%,#42bd78 55%,#8ee6a7 75%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 26px rgba(66,189,120,.32));animation:titleIn 1.3s var(--ease-out) .32s backwards,shimmer 5s linear infinite}
-    @keyframes titleIn{from{transform:translateY(108%) rotateX(-80deg) scale(.96);opacity:0}}
-    @keyframes shimmer{to{background-position:220% center}}
-    .hero .eyebrow:before{content:"";display:inline-block;width:7px;height:7px;margin:0 9px 1px 0;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 #8ee6a780;animation:ping 1.8s ease-out infinite}
-    @keyframes ping{70%{box-shadow:0 0 0 9px #8ee6a700}100%{box-shadow:0 0 0 0 #8ee6a700}}
-    .hero-copy{font-size:clamp(1rem,2vw,1.16rem);color:#b6c2b9;max-width:570px;margin-bottom:30px}
-    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
-    .hero-tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:48px}
-    .tag{border:1px solid var(--line);background:#ffffff06;color:#c8d3ca;padding:8px 13px;border-radius:99px;font-size:.76rem;transition:transform .24s var(--ease),border-color .24s ease,color .24s ease,background .24s ease}
-    .tag:hover{transform:translateY(-4px) scale(1.03);border-color:#8ee6a777;color:var(--green);background:#8ee6a70e}
-    .tag b{color:var(--green);margin-right:5px}
-    .hero .eyebrow,.hero-copy,.hero-actions,.hero-tags .tag{animation:heroIn .95s var(--ease-out) backwards}    /* ───────── Marquee ───────── */
-    .marquee{overflow:hidden;border-block:1px solid var(--line);background:#101813;padding:17px 0;position:relative}
-    .marquee-track{display:flex;width:max-content;animation:marquee 34s linear infinite}
-    .marquee:hover .marquee-track{animation-play-state:paused}
-    .marquee-group{display:flex;align-items:center;gap:34px;padding-right:34px;white-space:nowrap;color:#b6c6ba;font:700 .78rem "Space Grotesk",sans-serif;letter-spacing:.14em;text-transform:uppercase}
-    .marquee-group span{display:flex;align-items:center;gap:12px;transition:color .2s ease}
-    .marquee-group span:hover{color:var(--green)}
-    .marquee-group i{width:6px;height:6px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green);animation:pulseDot 2.2s ease-in-out infinite}
-    @keyframes pulseDot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.45);opacity:.65}}
-    @keyframes marquee{to{transform:translateX(-50%)}}
+const camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,0.1,180);
+camera.position.set(0,8,24);
 
-    /* ───────── Cards ───────── */
-    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-    .card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:16px;padding:27px;background:linear-gradient(145deg,#16231b,#101713);min-height:220px;transition:border-color .22s ease,box-shadow .22s ease}
-    .card:before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),#8ee6a718,transparent 55%);opacity:0;transition:opacity .2s;pointer-events:none}
-    .card:hover:before,.is-hover>.card:before,.flip-card.is-hover .face:before{opacity:1}
-    .card:hover{border-color:#8ee6a755;box-shadow:0 18px 45px #0005}
-    .card-icon{width:45px;height:45px;display:grid;place-items:center;border-radius:13px;background:#8ee6a714;color:var(--green);font-size:1.35rem;margin-bottom:24px;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .25s ease,box-shadow .25s ease}
-    .card:hover .card-icon,.is-hover .front .card-icon{transform:translateY(-5px) rotate(-8deg) scale(1.08);background:#8ee6a728;box-shadow:0 8px 20px #8ee6a71f}
-    .card h3{font:700 1.25rem "Space Grotesk",sans-serif;margin:0 0 9px;transition:color .2s ease}
-    .card:hover h3{color:var(--green)}
-    .card p{color:var(--muted);font-size:.91rem;margin:0}
-    .sheen{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s ease;background:linear-gradient(115deg,transparent calc(var(--sp,50%) - 20%),rgba(255,255,255,.075) var(--sp,50%),transparent calc(var(--sp,50%) + 20%))}
-    .is-hover>.sheen,.is-hover .face>.sheen{opacity:1}
+const renderer=new THREE.WebGLRenderer({antialias:false,alpha:false,powerPreference:"low-power"});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.25));
+renderer.setSize(innerWidth,innerHeight);
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.shadowMap.enabled=false;
+host.appendChild(renderer.domElement);
 
-    /* Flip card styling */
-    .flip-card{position:relative;min-height:268px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;--ac:var(--green);--ac-rgb:142,230,167}
-    .flip-card[data-accent=rose]{--ac:#ff8fa3;--ac-rgb:255,143,163}
-    .flip-card[data-accent=amber]{--ac:#ffd166;--ac-rgb:255,209,102}
-    .flip-inner{display:grid;height:100%;min-height:268px;transform-style:preserve-3d;will-change:transform}
-    .flip-inner>.face{grid-area:1/1;min-height:268px;height:100%;padding-bottom:64px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-    .flip-card .card-icon{color:var(--ac);background:rgba(var(--ac-rgb),.1)}
-    .flip-card.is-hover .face{border-color:rgba(var(--ac-rgb),.45);box-shadow:var(--shx,0px) calc(20px + var(--shy,0px)) 48px -8px rgba(0,0,0,.6),0 0 34px rgba(var(--ac-rgb),.1)}
-    .flip-card.is-hover .front h3{color:var(--ac)}
-    .flip-card .face:before{background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(var(--ac-rgb),.14),transparent 55%)}
-    .face.back{transform:rotateY(180deg);background:radial-gradient(circle at 85% 0%,rgba(var(--ac-rgb),.16),transparent 55%),linear-gradient(145deg,#182a20,#0f1713);border-color:rgba(var(--ac-rgb),.34)}
-    .back-kicker{display:block;color:var(--ac);font-size:.68rem;font-weight:800;letter-spacing:.14em;margin-bottom:10px}
-    .back h3{font-size:1.2rem}
-    .back-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:9px;color:#c7d2ca;font-size:.87rem}
-    .back-list li{display:flex;gap:11px;align-items:flex-start}
-    .back-list li:before{content:"";flex:none;width:6px;height:6px;margin-top:.55em;background:var(--ac);box-shadow:0 0 8px rgba(var(--ac-rgb),.65)}
-    .flip-hint{position:absolute;left:27px;bottom:20px;background:none;border:1px solid rgba(var(--ac-rgb),.38);color:var(--ac);border-radius:99px;padding:5px 13px;font-size:.7rem;font-weight:800;letter-spacing:.1em;cursor:pointer;transition:background .25s ease,transform .25s var(--ease)}
-    .flip-hint:hover{background:rgba(var(--ac-rgb),.12);transform:translateY(-2px)}
-    .flip-hint:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
-    .mc-wrap{position:absolute;right:22px;top:20px;width:46px;height:46px;perspective:380px;animation:bob 4.8s ease-in-out infinite;--amp:7px}
-    .mc{--s:34px;position:absolute;left:6px;top:6px;transform:rotateX(-24deg) rotateY(calc(34deg + var(--px,0)*34deg)) rotateZ(calc(var(--py,0)*-4deg))}
-    .reveal:not(.visible) .mc-wrap{animation-play-state:paused}
+scene.add(new THREE.HemisphereLight(0xc8e7ff,0x39402c,2.0));
+const sun=new THREE.DirectionalLight(0xffe5b4,2.2);
+sun.position.set(-18,30,12);
+scene.add(sun);
 
-    /* ───────── Rules / staff ───────── */
-    .rules-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:65px;align-items:start}
-    .rule-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-    .rule{position:relative;padding:19px;border:1px solid var(--line);border-radius:12px;background:#ffffff04;color:#c2cec5;font-size:.88rem;overflow:hidden}
-    .rule:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--green);transform:scaleY(0);transform-origin:top;transition:transform .4s var(--ease)}
-    .rule:hover{border-color:#8ee6a750;background:#8ee6a708}
-    .rule:hover:before{transform:scaleY(1)}
-    .rule strong{display:block;color:var(--cream);margin-bottom:5px;transition:color .2s ease,transform .35s var(--ease)}
-    .rule:hover strong{color:var(--green);transform:translateX(5px)}
-    .staff-card{display:flex;align-items:center;gap:17px;min-height:130px}
-    .staff-avatar{width:58px;height:58px;flex:none;border-radius:15px;background:linear-gradient(145deg,#244b34,#15271c);display:grid;place-items:center;font-size:1.7rem;border:1px solid #8ee6a733;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .25s ease}
-    .staff-card:hover .staff-avatar{transform:scale(1.1) rotate(6deg);border-color:var(--green)}
-    .staff-card small{color:var(--green);font-size:.68rem;font-weight:800;letter-spacing:.13em}
-    .staff-card h3{margin:3px 0;font:700 1.12rem "Space Grotesk",sans-serif}
-    .staff-card p{margin:0;color:var(--muted);font-size:.84rem}
+function texture(base,detail,seed=1){
+const c=document.createElement("canvas");
+c.width=128;c.height=128;
+const ctx=c.getContext("2d");
+ctx.fillStyle=base;ctx.fillRect(0,0,128,128);
+let n=seed;
+function rand(){n=(n*1664525+1013904223)>>>0;return n/4294967296}
+for(let i=0;i<850;i++){
+const x=Math.floor(rand()*32)*4;
+const y=Math.floor(rand()*32)*4;
+ctx.fillStyle=detail[Math.floor(rand()*detail.length)];
+ctx.fillRect(x,y,4,4);
+}
+const t=new THREE.CanvasTexture(c);
+t.colorSpace=THREE.SRGBColorSpace;
+t.magFilter=THREE.NearestFilter;
+t.minFilter=THREE.NearestMipmapNearestFilter;
+return t;
+}
 
-    /* ───────── Store cards ───────── */
-    .store{background:linear-gradient(180deg,transparent,#122018 50%,transparent)}
-    .store-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-    .store-card{border:1px solid var(--line);border-radius:18px;padding:30px;background:linear-gradient(145deg,#17271d,#101713);position:relative;overflow:hidden;transition:border-color .22s ease,box-shadow .3s ease}
-    .store-card.is-hover{border-color:#8ee6a755;box-shadow:var(--shx,0px) calc(22px + var(--shy,0px)) 52px -10px rgba(0,0,0,.6),0 0 36px rgba(66,189,120,.1)}
-    .store-card:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:#8ee6a710;right:-70px;top:-75px;transition:transform .5s ease;pointer-events:none}
-    .store-card:hover:after{transform:scale(1.25)}
-    .store-card .card-icon{font-size:1.65rem;width:54px;height:54px}
-    .store-card.is-hover .card-icon{transform:translateY(-5px) rotate(-8deg) scale(1.08);background:#8ee6a728;box-shadow:0 8px 20px #8ee6a71f}
-    .store-card h3{font:700 1.55rem "Space Grotesk",sans-serif;margin:0 0 8px;transition:color .2s ease}
-    .store-card.is-hover h3{color:var(--green)}
-    .store-card p{color:var(--muted);font-size:.9rem;max-width:430px}
-    .store-card ul{padding-left:18px;color:#c7d2ca;font-size:.86rem;line-height:2}
-    .status{display:inline-block;margin-top:10px;border:1px solid #8ee6a744;color:var(--green);padding:6px 10px;border-radius:99px;font-size:.72rem;font-weight:800;letter-spacing:.08em;animation:statusPulse 2.6s ease-in-out infinite}
-    @keyframes statusPulse{0%,100%{box-shadow:0 0 0 0 #8ee6a700}50%{box-shadow:0 0 0 6px #8ee6a710}}
-    .store-card ul li{opacity:0;transform:translateX(-10px);transition:opacity .45s ease,transform .45s var(--ease)}
-    .store-card.reveal.visible ul li{opacity:1;transform:translateX(0)}
-    .store-card ul li:nth-child(1){transition-delay:.25s}
-    .store-card ul li:nth-child(2){transition-delay:.35s}
-    .store-card ul li:nth-child(3){transition-delay:.45s}
-    .store-card:not(.visible) ul li{transition-delay:0s}
+const grassTex=texture("#568d36",["#6ca842","#477c31","#7da94b","#386b2b"],2);
+const dirtTex=texture("#795338",["#67452f","#92643e","#563a2c","#a07148"],3);
+const stoneTex=texture("#777d80",["#666d73","#90979a","#59636b","#a1a3a0"],4);
+const barkTex=texture("#68462c",["#795233","#4f3627","#90613b"],5);
+const leafTex=texture("#28643b",["#397b42","#1c5131","#4d8845","#205a32"],6);
 
-    .coin-stage,.rank-stage{position:absolute;z-index:2;right:24px;top:20px;width:112px;height:112px;pointer-events:none}
-    .coin-stage{perspective:420px}
-    .coin-stage:before,.rank-stage:before{content:"";position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(circle,rgba(142,230,167,.2),transparent 66%);transition:opacity .4s ease,transform .6s var(--ease)}
-    .store-card.is-hover .coin-stage:before,.store-card.is-hover .rank-stage:before{transform:scale(1.2);opacity:1}
-    .coin-tilt{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(calc(var(--py,0)*-14deg + 12deg)) rotateY(calc(var(--px,0)*18deg))}
-    .coin{--d:62px;position:absolute;width:var(--d);height:var(--d);transform-style:preserve-3d;animation:bob 5s ease-in-out infinite;--amp:6px;transition:translate .6s var(--ease)}
-    .store-card.is-hover .coin{translate:0 -4px}
-    .coin.c1{left:4px;top:30px}
-    .coin.c2{--d:38px;right:2px;top:0;animation-duration:6.2s;animation-delay:-2s}
-    .coin.c3{--d:30px;right:16px;bottom:2px;animation-duration:4.4s;animation-delay:-1s}
-    .coin-spin{position:absolute;inset:0;transform-style:preserve-3d;animation:coinFlip var(--cd,6.4s) infinite;animation-delay:var(--cl,0s)}
-    .c2 .coin-spin{--cd:7.4s;--cl:-2.6s}.c3 .coin-spin{--cd:5.6s;--cl:-1.4s}
-    @keyframes coinFlip{0%{transform:rotateY(0deg);animation-timing-function:cubic-bezier(.5,0,.15,1)}55%,100%{transform:rotateY(360deg)}}
-    .cf,.ce{position:absolute;inset:0;border-radius:50%;display:block}
-    .cf{display:grid;place-items:center;font:700 calc(var(--d)*.46) "Space Grotesk",sans-serif;color:#8a5f12;text-shadow:0 1px 0 #ffeaa6;background:radial-gradient(circle at 30% 24%,#fff3b8,#f0c85a 46%,#b98a22 100%);box-shadow:inset 0 0 0 calc(var(--d)*.07) #e2b440,inset 0 0 0 calc(var(--d)*.1) #a87a1c,inset 0 0 12px rgba(0,0,0,.2);backface-visibility:hidden;-webkit-backface-visibility:hidden}
-    .cf.front{transform:translateZ(5.6px)}
-    .cf.back{transform:rotateY(180deg) translateZ(5.6px)}
-    .ce{background:#b9892b;transform:translateZ(var(--zz))}
-    .ce:nth-child(even){background:#d1a23a}
-    .stage-shadow{position:absolute;left:12%;right:12%;bottom:-10px;height:13px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 70%);filter:blur(3px);animation:shadowBreath 5s ease-in-out infinite}
-    @keyframes shadowBreath{0%,100%{transform:scaleX(1);opacity:.9}50%{transform:scaleX(.82);opacity:.6}}
-    .reveal:not(.visible) :is(.coin,.coin-spin,.rank-iso,.rank-crown,.stage-shadow){animation-play-state:paused}
+const grassMat=new THREE.MeshLambertMaterial({map:grassTex});
+const dirtMat=new THREE.MeshLambertMaterial({map:dirtTex});
+const stoneMat=new THREE.MeshLambertMaterial({map:stoneTex});
+const barkMat=new THREE.MeshLambertMaterial({map:barkTex});
+const leafMat=new THREE.MeshLambertMaterial({map:leafTex});
 
-    .rank-tilt{position:absolute;inset:0;perspective:520px;transform:rotateX(calc(var(--py,0)*-9deg)) rotateY(calc(var(--px,0)*12deg))}
-    .rank-iso{position:absolute;left:50%;top:60%;width:62px;height:62px;margin:-31px 0 0 -31px;transform-style:preserve-3d;transform:rotateX(60deg) rotateZ(40deg);animation:rankSway 8s ease-in-out infinite alternate}
-    @keyframes rankSway{from{transform:rotateX(60deg) rotateZ(24deg)}to{transform:rotateX(60deg) rotateZ(66deg)}}
-    .slab{position:absolute;inset:0;border-radius:9px;border:1px solid rgba(142,230,167,.5);opacity:0;translate:0 0 var(--z);transition:translate .75s var(--ease);background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 8px),repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 8px),linear-gradient(145deg,#2a6a45,#163b27);box-shadow:inset 0 0 14px rgba(142,230,167,.25),0 0 18px rgba(66,189,120,.2)}
-    .s3{--z:0px}.s2{--z:16px;background-color:#1f5236}.s1{--z:32px;border-color:rgba(214,247,167,.7)}
-    .store-card.is-hover .s2{--z:28px}.store-card.is-hover .s1{--z:56px}
-    .reveal.visible .slab{opacity:1;animation:slabIn 1s var(--ease) backwards;animation-delay:calc(.35s + var(--i)*.13s)}
-    @keyframes slabIn{from{transform:translateZ(110px);opacity:0}}
-    .rank-crown{position:absolute;left:50%;top:-2px;translate:-50% 0;font-size:30px;line-height:1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5)) drop-shadow(0 0 12px rgba(255,209,102,.4));animation:crownBob 4.6s ease-in-out infinite;transition:translate .75s var(--ease),opacity .8s ease .6s}
-    .reveal:not(.visible) .rank-crown{opacity:0;transition-delay:0s}
-    .store-card.is-hover .rank-crown{translate:-50% -12px}
-    @keyframes crownBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}    /* ═══════════ Replayable 3D scroll reveals + staggering ═══════════ */
-    const revealEls = $$('.reveal');
-    const groups = new Map();
-    revealEls.forEach(el => { const g = groups.get(el.parentNode) || []; g.push(el); groups.set(el.parentNode, g); });
-    groups.forEach(g => g.forEach((el, i) => el.style.setProperty('--d', (i * 95) + 'ms')));
-    if ('IntersectionObserver' in window && !rm) {
-      const io = new IntersectionObserver(es => es.forEach(e => {
-        e.target.classList.toggle('visible', e.isIntersecting);
-        if (!e.isIntersecting && e.target.__c && e.target.__c.flipped) e.target.__c.setFlip(false);
-      }), { threshold: .14, rootMargin: '0px 0px -35px 0px' });
-      revealEls.forEach(el => io.observe(el));
-      const hl = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('lit', e.isIntersecting)), { threshold: .55 });
-      $$('.highlight').forEach(el => hl.observe(el));
-    } else { revealEls.forEach(el => el.classList.add('visible')); $$('.highlight').forEach(el => el.classList.add('lit')); }
+const cube=new THREE.BoxGeometry(1,1,1);
 
-    /* ═══════════ Coins ═══════════ */
-    $$('.coin').forEach(c => {
-      const sp = document.createElement('div'); sp.className = 'coin-spin';
-      const mk = (cls, txt) => { const d = document.createElement('i'); d.className = cls; if (txt) d.textContent = txt; return d; };
-      sp.appendChild(mk('cf front', 'ϟ'));
-      for (let k = 0; k < 9; k++) { const e = mk('ce'); e.style.setProperty('--zz', ((k - 4) * 1.2).toFixed(1) + 'px'); sp.appendChild(e); }
-      sp.appendChild(mk('cf back', 'ϟ')); c.appendChild(sp);
-    });
+function block(x,y,z,mat,sx=1,sy=1,sz=1){
+const m=new THREE.Mesh(cube,mat);
+m.position.set(x,y,z);m.scale.set(sx,sy,sz);
+scene.add(m);return m;
+}
 
-    /* ═══════════ Interactive 3D cards (tilt, glare, flip) ═══════════ */
-    const live = new Set(); let cardRaf = 0, cardLast = 0;
-    const flipCards = [];
-    const easeFlip = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    function wake(c) { live.add(c); if (!cardRaf) { cardLast = performance.now(); cardRaf = requestAnimationFrame(cardLoop); } }
-    function cardLoop(t) {
-      const dt = Math.min(50, t - cardLast); cardLast = t;
-      live.forEach(c => { if (c.step(dt, t)) live.delete(c); });
-      cardRaf = live.size ? requestAnimationFrame(cardLoop) : 0;
-    }
-    class Card3D {
-      constructor(el, flip) {
-        this.el = el; this.flip = flip; this.inner = flip ? $('.flip-inner', el) : null;
-        this.max = flip ? 8 : 5; this.tx = this.ty = this.x = this.y = 0; this.nx = this.ny = this.px = this.py = 0;
-        this.h = this.hT = 0; this.f = 0; this.fFrom = 0; this.fTo = 0; this.fT0 = 0; this.fDur = 0; this.bump = 0; this.flipped = false; this.rect = null; this.sy = 0;
-        const sh = document.createElement('span'); sh.className = 'sheen'; sh.setAttribute('aria-hidden', 'true');
-        (flip ? $$('.face', el) : [el]).forEach(t => t.appendChild(sh.cloneNode()));
-        if (fine && !rm) {
-          el.addEventListener('pointerenter', e => this.enter(e));
-          el.addEventListener('pointermove', e => this.move(e));
-          el.addEventListener('pointerleave', e => this.leave(e));
-        }
-        if (flip) this.initFlip();
-      }
-      enter(e) { if (e.pointerType === 'touch') return; this.rect = this.el.getBoundingClientRect(); this.sy = scrollY; this.hT = 1; this.el.classList.add('is-hover'); wake(this); }
-      move(e) {
-        if (e.pointerType === 'touch') return;
-        if (!this.rect || this.sy !== scrollY) { this.rect = this.el.getBoundingClientRect(); this.sy = scrollY; }
-        const r = this.rect, x = e.clientX - r.left, y = e.clientY - r.top, nx = clamp(x / r.width - .5, -.6, .6), ny = clamp(y / r.height - .5, -.6, .6);
-        this.tx = -ny * 2 * this.max; this.ty = nx * 2 * this.max; this.nx = nx * 2; this.ny = ny * 2;
-        this.el.style.setProperty('--mx', x.toFixed(0) + 'px'); this.el.style.setProperty('--my', y.toFixed(0) + 'px'); this.el.style.setProperty('--sp', ((nx + .5) * 100).toFixed(0) + '%');
-        wake(this);
-      }
-      leave(e) { if (e.pointerType === 'touch') return; this.hT = 0; this.tx = this.ty = this.nx = this.ny = 0; this.el.classList.remove('is-hover'); wake(this); }
-      initFlip() {
-        const el = this.el; this.front = $('.face.front', el); this.back = $('.face.back', el); this.btns = $$('.flip-hint', el);
-        this.back.inert = true; this.back.setAttribute('aria-hidden', 'true');
-        el.addEventListener('click', () => { const s = getSelection && getSelection(); if (s && String(s).length) return; this.setFlip(!this.flipped); });
-        el.addEventListener('pointerenter', () => clearTimeout(this.ft));
-        el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && this.flipped) { clearTimeout(this.ft); this.ft = setTimeout(() => this.setFlip(false), 700); } });
-        flipCards.push(this);
-      }
-      setFlip(v) {
-        if (v === this.flipped) return; this.flipped = v;
-        const to = v ? 180 : 0, dist = Math.abs(to - this.f);
-        this.fFrom = this.f; this.fTo = to; this.fT0 = performance.now(); this.fDur = rm ? 0 : Math.max(320, 950 * dist / 180);
-        if (!this.fDur) this.f = to;
-        this.front.inert = v; this.back.inert = !v;
-        this.front.setAttribute('aria-hidden', String(v)); this.back.setAttribute('aria-hidden', String(!v));
-        this.btns.forEach(b => b.setAttribute('aria-pressed', String(v)));
-        this.el.classList.toggle('flipped', v); wake(this);
-      }
-      step(dt, now) {
-        const k = 1 - Math.exp(-dt / 110);
-        this.x += (this.tx - this.x) * k; this.y += (this.ty - this.y) * k; this.h += (this.hT - this.h) * k;
-        this.px += (this.nx - this.px) * k; this.py += (this.ny - this.py) * k;
-        let flipping = false;
-        if (this.fDur) {
-          const p = clamp((now - this.fT0) / this.fDur, 0, 1);
-          this.f = this.fFrom + (this.fTo - this.fFrom) * easeFlip(p); this.bump = Math.sin(p * Math.PI) * 46;
-          if (p >= 1) { this.fDur = 0; this.f = this.fTo; this.bump = 0; } else flipping = true;
-        }
-        const settled = !flipping && Math.abs(this.tx - this.x) < .01 && Math.abs(this.ty - this.y) < .01 && Math.abs(this.hT - this.h) < .005 && Math.abs(this.nx - this.px) < .005 && Math.abs(this.ny - this.py) < .005;
-        this.apply(settled && this.hT === 0 && this.tx === 0 && this.ty === 0);
-        return settled;
-      }
-      apply(rest) {
-        const el = this.el, lift = this.h * 10 + this.bump;
-        el.style.setProperty('--px', this.px.toFixed(3)); el.style.setProperty('--py', this.py.toFixed(3));
-        el.style.setProperty('--shx', (-this.y * 2.2).toFixed(1) + 'px'); el.style.setProperty('--shy', (this.x * 1.6).toFixed(1) + 'px');
-        if (this.flip) {
-          this.inner.style.transform = (rest && this.f === 0) ? '' : `perspective(1100px) translateZ(${lift.toFixed(2)}px) rotateX(${this.x.toFixed(3)}deg) rotateY(${(this.y + this.f).toFixed(3)}deg)`;
-        } else {
-          const mag = Math.hypot(this.x, this.y);
-          el.style.rotate = mag < .005 ? '' : `${this.x.toFixed(3)} ${this.y.toFixed(3)} 0 ${mag.toFixed(3)}deg`;
-          el.style.translate = lift < .05 ? '' : `0 ${(-lift * .4).toFixed(2)}px ${lift.toFixed(2)}px`;
-        }
-      }
-    }
-    $$('.tilt').forEach(el => { el.__c = new Card3D(el, false); });
-    addEventListener('keydown', e => { if (e.key === 'Escape') { flipCards.forEach(c => c.setFlip(false)); setMenu(false); } });
+/* Build rolling block terrain */
+const SIZE=54;
+const heights=[];
+function heightAt(x,z){
+return 1.5+
+Math.sin(x*.19)*1.5+
+Math.cos(z*.17)*1.2+
+Math.sin((x+z)*.11)*1.1+
+Math.max(0,Math.sin(x*.09+z*.13))*2.2;
+}
+for(let x=-SIZE/2;x<SIZE/2;x++){
+for(let z=-SIZE/2;z<SIZE/2;z++){
+const h=Math.max(1,Math.floor(heightAt(x,z)));
+block(x,h-.5,z,grassMat);
+block(x,h-1.5,z,dirtMat);
+block(x,h-2.5,z,dirtMat);
+block(x,h-3.5,z,stoneMat);
+if(h>4)block(x,h-4.5,z,stoneMat);
+}
+}
 
-    /* ═══════════ Magnetic buttons ═══════════ */
-    if (fine && !rm) $$('.magnetic').forEach(b => {
-      b.addEventListener('pointermove', e => {
-        const r = b.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
-        b.style.translate = `${clamp(dx * .22, -9, 9).toFixed(1)}px ${clamp(dy * .3, -7, 7).toFixed(1)}px`;
-      });
-      b.addEventListener('pointerleave', () => { b.style.translate = ''; });
-    });
+/* Distant mountain silhouettes */
+const mountainMat=new THREE.MeshLambertMaterial({color:0x526b78});
+for(let i=0;i<13;i++){
+const h=8+Math.random()*12;
+const m=new THREE.Mesh(new THREE.ConeGeometry(5+Math.random()*4,h,5),mountainMat);
+m.position.set(-42+i*7, h/2-1,-34-Math.random()*8);
+scene.add(m);
+}
 
-    /* ═══════════ Block-destruction particles ═══════════ */
-    const burstC = $('.burst'); const bctx = burstC.getContext('2d');
-    let bw = 0, bh = 0, parts = [], burstRaf = 0, burstLast = 0;
-    function sizeBurst() { const d = Math.min(devicePixelRatio || 1, 2); bw = innerWidth; bh = innerHeight; burstC.width = bw * d; burstC.height = bh * d; if (bctx) bctx.setTransform(d, 0, 0, d, 0, 0); }
-    sizeBurst();
-    const SHARD = ['#8ee6a7', '#42bd78', '#2f8f58', '#d6f7a7', '#6b4a2f', '#7a5636'];
-    function burst(x, y, o = {}) {
-      if (rm || !bctx) return;
-      const n = o.n || (fine ? 20 : 14);
-      for (let i = 0; i < n; i++) {
-        const a = Math.random() * Math.PI * 2, sp = .1 + Math.random() * .36;
-        parts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - .16, s: 4 + Math.random() * 6, r: Math.random() * 6.28, vr: (Math.random() - .5) * .016, age: 0, life: 650 + Math.random() * 450, c: SHARD[Math.floor(Math.random() * SHARD.length)] });
-      }
-      if (!burstRaf) { burstLast = performance.now(); burstRaf = requestAnimationFrame(burstStep); }
-    }
-    function burstStep(t) {
-      const dt = Math.min(40, t - burstLast); burstLast = t; bctx.clearRect(0, 0, bw, bh);
-      parts = parts.filter(p => p.age < p.life);
-      for (const p of parts) {
-        p.age += dt; p.vy += .0011 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.r += p.vr * dt;
-        bctx.save(); bctx.translate(p.x, p.y); bctx.rotate(p.r); bctx.globalAlpha = Math.max(0, 1 - Math.pow(p.age / p.life, 2));
-        bctx.fillStyle = p.c; bctx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s);
-        bctx.fillStyle = 'rgba(255,255,255,.22)'; bctx.fillRect(-p.s / 2, -p.s / 2, p.s / 2, p.s / 2);
-        bctx.fillStyle = 'rgba(0,0,0,.25)'; bctx.fillRect(0, 0, p.s / 2, p.s / 2);
-        bctx.restore();
-      }
-      if (parts.length) burstRaf = requestAnimationFrame(burstStep); else { bctx.clearRect(0, 0, bw, bh); burstRaf = 0; }
-    }
-    document.addEventListener('click', e => {
-      const b = e.target.closest('[data-burst]'); if (!b) return;
-      const r = b.getBoundingClientRect(); burst(e.clientX || r.left + r.width / 2, e.clientY || r.top + r.height / 2);
-    });
+/* Minecraft trees */
+function tree(x,z){
+const y=Math.floor(heightAt(x,z));
+block(x,y+1,z,barkMat,.75,3,.75);
+for(let layer=0;layer<3;layer++){
+const radius=2-layer*.35;
+for(let dx=-2;dx<=2;dx++){
+for(let dz=-2;dz<=2;dz++){
+if(Math.abs(dx)+Math.abs(dz)<4){
+block(x+dx,y+2+layer,z+dz,leafMat,.95,.95,.95);
+}
+}
+}
+}
+block(x,y+5,z,leafMat,1,1,1);
+}
+for(let i=0;i<85;i++){
+const x=Math.floor(Math.random()*46-23);
+const z=Math.floor(Math.random()*46-23);
+if(Math.abs(x)>7||Math.abs(z)>7)tree(x,z);
+}
 
-    /* ═══════════ Toast ═══════════ */
-    const toastEl = $('.toast'); let toastT = 0;
-    function toast(msg) { toastEl.textContent = msg; toastEl.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('show'), 2400); }
+/* River */
+const waterGeo=new THREE.PlaneGeometry(10,48,1,1);
+const waterMat=new THREE.MeshPhongMaterial({
+color:0x268dc1,transparent:true,opacity:.76,
+shininess:90,side:THREE.DoubleSide
+});
+const water=new THREE.Mesh(waterGeo,waterMat);
+water.rotation.x=-Math.PI/2;
+water.rotation.z=.35;
+water.position.set(5,2.15,-2);
+scene.add(water);
 
-    /* ═══════════ Join section: IP, copy, Discord ═══════════ */
-    const copyBtn = $('#copyIp'), ipValue = $('#ipValue'), dBtn = $('#discordBtn'), dLabel = $('#discordLabel');
-    if (SERVER_IP) { ipValue.textContent = SERVER_IP; $('#scStatusText').textContent = 'JOIN NOW'; }
-    if (DISCORD_URL) { dBtn.href = DISCORD_URL; dBtn.target = '_blank'; dBtn.rel = 'noopener noreferrer'; dLabel.textContent = 'JOIN DISCORD'; }
-    dBtn.addEventListener('click', e => { if (!DISCORD_URL) { e.preventDefault(); toast('The Discord invite will be posted at launch'); } });
-    async function copyText(t) {
-      try { await navigator.clipboard.writeText(t); return true; }
-      catch (_) { const ta = document.createElement('textarea'); ta.value = t; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (__) {} ta.remove(); return ok; }
-    }
-    copyBtn.addEventListener('animationend', () => copyBtn.classList.remove('shake'));
-    copyBtn.addEventListener('click', async () => {
-      if (!SERVER_IP) { copyBtn.classList.remove('shake'); void copyBtn.offsetWidth; copyBtn.classList.add('shake'); toast('Server IP will be announced at launch'); return; }
-      if (await copyText(SERVER_IP)) {
-        copyBtn.classList.add('copied'); const r = copyBtn.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, { n: 26 });
-        toast('IP copied · ' + SERVER_IP); clearTimeout(copyBtn._t); copyBtn._t = setTimeout(() => copyBtn.classList.remove('copied'), 2200);
-      } else toast('Could not copy — select the IP manually');
-    });
+/* Clouds made from soft voxel clusters */
+const cloudMat=new THREE.MeshLambertMaterial({color:0xf1f6ff});
+const clouds=[];
+for(let i=0;i<13;i++){
+const group=new THREE.Group();
+for(let j=0;j<5;j++){
+const b=new THREE.Mesh(cube,cloudMat);
+b.position.set((j-2)*1.5,Math.random()*.6,Math.random()*.5);
+b.scale.set(2.2,1,1.5);
+group.add(b);
+}
+group.position.set(Math.random()*80-40,17+Math.random()*9,-25-Math.random()*20);
+scene.add(group);clouds.push(group);
+}
 
-    const fx = $('.join-fx');
-    { const r = mulberry(5); for (let i = 0; i < 12; i++) { const el = document.createElement('i'); el.style.cssText = `--x:${(r() * 96).toFixed(1)}%;--w:${3 + Math.floor(r() * 5)}px;--o:${(.25 + r() * .4).toFixed(2)};--t:${(7 + r() * 6).toFixed(1)}s;--dl:${(-r() * 10).toFixed(1)}s`; fx.appendChild(el); } }
-  })();
-  </script>
+/* Floating fireflies */
+const count=180;
+const positions=new Float32Array(count*3);
+for(let i=0;i<count;i++){
+positions[i*3]=Math.random()*50-25;
+positions[i*3+1]=3+Math.random()*13;
+positions[i*3+2]=Math.random()*50-25;
+}
+const particleGeo=new THREE.BufferGeometry();
+particleGeo.setAttribute("position",new THREE.BufferAttribute(positions,3));
+const particleMat=new THREE.PointsMaterial({
+color:0x9deaff,size:.11,transparent:true,opacity:.8
+});
+const fireflies=new THREE.Points(particleGeo,particleMat);
+scene.add(fireflies);
+
+/* Camera movement */
+let targetX=0,targetY=0;
+addEventListener("mousemove",e=>{
+targetX=(e.clientX/innerWidth-.5)*1.6;
+targetY=(e.clientY/innerHeight-.5)*.8;
+},{passive:true});
+
+let last=0;
+function animate(time){
+requestAnimationFrame(animate);
+if(time-last<33)return;
+last=time;
+const t=time*.00015;
+camera.position.x+=(targetX-camera.position.x*.045)*.025;
+camera.position.y+=(8-targetY-camera.position.y)*.012;
+camera.lookAt(Math.sin(t)*2,4,0);
+clouds.forEach((c,i)=>{
+c.position.x+=.003+(i%3)*.001;
+if(c.position.x>48)c.position.x=-48;
+});
+water.position.y=2.15+Math.sin(time*.001)*.07;
+fireflies.rotation.y+=.0005;
+renderer.render(scene,camera);
+}
+requestAnimationFrame(animate);
+
+addEventListener("resize",()=>{
+camera.aspect=innerWidth/innerHeight;
+camera.updateProjectionMatrix();
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.25));
+});
+</script>
 </body>
 </html>
